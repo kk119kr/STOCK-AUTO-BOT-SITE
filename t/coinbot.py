@@ -6,20 +6,21 @@ from datetime import datetime, timedelta, timezone
 
 API = "https://api.bithumb.com"
 BASE = ["BTC", "ETH", "XRP", "SOL"]
-TOP_N = 15
+TOP_N = 50
 STABLE = {"USDT", "USDC", "DAI", "USDS", "USDE"}
 STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state.json")
 TTY = sys.stdout.isatty()
 SL_MIN, SL_MAX, SL_ATR = 0.01, 0.03, 1.5  # 손절: 1분봉 평균폭×1.5 (최소 1%, 최대 3%)
 TRAIL_ON, TRAIL_GAP = 0.013, 0.005  # 기본값(재시작 복구용). 평소엔 계획이 정한 값 사용
-MAX_SPREAD = 0.001               # 호가 한 칸이 0.1% 넘으면 제외
+MAX_SPREAD = 0.003               # 호가 한 칸이 0.3% 넘으면 제외
 BAN_SEC = 30 * 60                # 손절 종목 30분 금지
-HOLD_MAX = 40 * 60               # 최대 보유 40분
+HOLD_MAX = 20 * 60               # 최대 보유 20분
 DAY_STOP = -0.06                 # 하루 -6%면 그날 새 매수 중지
 MAX_TRADES = 25                  # 하루 거래 횟수
 COOLDOWN = 10
-PLAN_SEC = 1800                  # 계획 주기(30분)
-MIN_PRICE = 100                  # 100원 미만 코인은 제외
+PLAN_SEC = 900                   # 계획 주기(15분)
+SEND_N = 20                      # Claude에게 보낼 코인 수(움직임 큰 순)
+MIN_PRICE = 10                   # 10원 미만 코인은 제외
 BASEDIR = os.path.dirname(os.path.abspath(__file__))
 USE = 0.995                      # 원화의 99.5%로 매수
 DRY = os.environ.get("DRY") == "1"
@@ -235,15 +236,18 @@ def make_plan(coins, st):
     for c in coins:
         try:
             sn = snapshot(c)
-            if sn["price"] >= MIN_PRICE: snaps.append(sn)
+            if sn["price"] >= MIN_PRICE and sn["spread%"] <= MAX_SPREAD * 100: snaps.append(sn)
         except Exception: pass
+    snaps.sort(key=lambda x: abs(x["chg5m%"]) * 2 + abs(x["chg30m%"]) + x["atr1m%"] * 3, reverse=True)
+    snaps = snaps[:SEND_N]
     e, _ = equity()
     prompt = (
-        "빗썸 원화마켓 단타 봇의 다음 30분 계획을 짜라. 아래는 거래대금 상위 코인의 현재 상태다.\n"
+        "빗썸 원화마켓 단타 봇의 다음 15분 계획을 짜라. 아래는 거래대금 상위 50개 중 지금 가장 활발히 움직이는 코인이다.\n"
         + json.dumps(snaps, ensure_ascii=False) + "\n"
         f"오늘 손익 {e - st['eq0']:+,.0f}원 (시작 {st['eq0']:,.0f}원), 오늘 거래 {st.get('trades', 0)}회, 최근 결과: {st.get('hist', [])[-6:]}\n"
-        "조건: 왕복 비용(수수료+체결 미끄러짐)이 약 0.6%라서 +1% 이상 먹을 자리만 노려라. 이미 5분에 +5% 넘게 급등한 코인은 꼭지일 확률이 높으니 피하라. "
-        "진입 횟수는 적을수록 좋고, 확신이 없으면 쉬는 것이 정답이다. 코인은 최대 3개.\n"
+        "전략: 잡코인 포함, 거래대금이 붙으며 흐름이 이어지는 코인에 빠르게 올라타 짧게 먹고 빠진다(최대 보유 20분). "
+        "왕복 비용(수수료+체결 미끄러짐)이 약 0.6~0.8%라 목표는 +1.5~3%, 손절은 1~2%. 흐름이 꺾인 직후나 급락 중인 코인은 피하라. "
+        "흐름이 보이면 적극적으로 trade, 없으면 rest. 코인은 최대 3개.\n"
         'JSON 형식: {"mode":"trade" 또는 "rest","note":"한 줄 이유","picks":[{"coin":"XRP","entry":"dip"(현재가 이하 level까지 내려오면 매수) 또는 "break"(level 위로 오르면 매수),'
         '"level":가격(현재가 ±3% 이내),"sl":손절비율 0.01~0.03,"trail_on":추적시작 수익률 0.012~0.03,"trail_gap":고점 대비 추적폭 0.004~0.012}]}')
     raw = ask_claude(prompt)
