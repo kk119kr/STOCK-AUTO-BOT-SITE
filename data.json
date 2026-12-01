@@ -637,11 +637,11 @@
   {
    "date": "2026-11-30",
    "market": "us",
-   "pnl": -34466,
+   "pnl": -34276,
    "usd": -25.7,
    "wins": 5,
    "losses": 5,
-   "capital": 5120213,
+   "capital": 5091960,
    "capital_usd": 3817.92,
    "auto_note": true,
    "note": "반도체·보안 주도 강세장, 초반 TSLA·SNDK 손절에 7승5패 -23.96$",
@@ -649,52 +649,52 @@
     {
      "name": "ANT",
      "usd": 19.91,
-     "pnl": 26701
+     "pnl": 26554
     },
     {
      "name": "MU",
      "usd": 17.2,
-     "pnl": 23067
+     "pnl": 22940
     },
     {
      "name": "SKHY",
      "usd": 9.08,
-     "pnl": 12177
+     "pnl": 12110
     },
     {
      "name": "CRWD",
      "usd": 8.71,
-     "pnl": 11681
+     "pnl": 11617
     },
     {
      "name": "STX",
      "usd": 3.77,
-     "pnl": 5056
+     "pnl": 5028
     },
     {
      "name": "MRVL",
      "usd": -4.44,
-     "pnl": -5954
+     "pnl": -5922
     },
     {
      "name": "PANW",
      "usd": -5.64,
-     "pnl": -7564
+     "pnl": -7522
     },
     {
      "name": "DELL",
      "usd": -14.61,
-     "pnl": -19593
+     "pnl": -19485
     },
     {
      "name": "TSLA",
      "usd": -27.63,
-     "pnl": -37055
+     "pnl": -36850
     },
     {
      "name": "SNDK",
      "usd": -32.05,
-     "pnl": -42982
+     "pnl": -42745
     }
    ],
    "strategy": {
