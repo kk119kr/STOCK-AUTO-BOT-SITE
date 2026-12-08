@@ -1438,44 +1438,44 @@
   {
    "date": "2026-12-07",
    "market": "us",
-   "pnl": 43932,
-   "usd": 33.35,
+   "pnl": 44940,
+   "usd": 34.17,
    "wins": 5,
    "losses": 1,
-   "capital": 4322891,
+   "capital": 4316000,
    "capital_usd": 3281.63,
    "auto_note": true,
    "note": "AI·기술주 약세장, 눌림 선별 매수로 +33.35$ (6승 2패)",
    "trades": [
     {
      "name": "META",
-     "pnl": 21077,
-     "usd": 16.0
+     "usd": 16.24,
+     "pnl": 21359
     },
     {
      "name": "MSTR",
-     "pnl": 11856,
-     "usd": 9.0
+     "usd": 9.04,
+     "pnl": 11889
     },
     {
      "name": "NVDA",
-     "pnl": 10828,
-     "usd": 8.22
+     "usd": 8.67,
+     "pnl": 11403
     },
     {
      "name": "MRVL",
-     "pnl": 7509,
-     "usd": 5.7
+     "usd": 5.54,
+     "pnl": 7286
     },
     {
      "name": "AVGO",
-     "pnl": 1568,
-     "usd": 1.19
+     "usd": 1.23,
+     "pnl": 1618
     },
     {
      "name": "ANT",
-     "pnl": -8905,
-     "usd": -6.76
+     "usd": -6.56,
+     "pnl": -8628
     }
    ],
    "strategy": {
@@ -1518,7 +1518,9 @@
       "AI·기술주 매도로 QQQ가 시가 아래에서 밀리는 약세 흐름이라 신규 매수는 제한하고 보유분의 위험을 줄입니다."
      ]
     ]
-   }
+   },
+   "confirmed": true,
+   "fee_usd": 29.53
   },
   {
    "date": "2026-12-08",
