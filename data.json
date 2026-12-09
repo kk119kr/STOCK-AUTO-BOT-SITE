@@ -1590,39 +1590,39 @@
   {
    "date": "2026-12-08",
    "market": "us",
-   "pnl": 33261,
-   "usd": 25.29,
+   "pnl": 33078,
+   "usd": 25.12,
    "wins": 4,
    "losses": 1,
-   "capital": 4542938,
+   "capital": 4548464,
    "capital_usd": 3454.18,
    "auto_note": true,
    "note": "반도체 약세 속 SW·보안 눌림매수, +25.29$ (7승1패)",
    "trades": [
     {
-     "name": "PANW",
-     "pnl": 17703,
-     "usd": 13.46
+     "name": "MSFT",
+     "usd": 13.33,
+     "pnl": 17553
     },
     {
-     "name": "MSFT",
-     "pnl": 17453,
-     "usd": 13.27
+     "name": "PANW",
+     "usd": 13.13,
+     "pnl": 17290
     },
     {
      "name": "CRWD",
-     "pnl": 8483,
-     "usd": 6.45
+     "usd": 6.62,
+     "pnl": 8717
     },
     {
      "name": "PLTR",
-     "pnl": 3262,
-     "usd": 2.48
+     "usd": 2.36,
+     "pnl": 3108
     },
     {
      "name": "CSCO",
-     "pnl": -13639,
-     "usd": -10.37
+     "usd": -10.32,
+     "pnl": -13589
     }
    ],
    "strategy": {
@@ -1669,7 +1669,9 @@
       "QQQ가 시가 위를 지키지만 반도체는 약해, 소프트웨어·개별 강세주 눌림만 선별합니다."
      ]
     ]
-   }
+   },
+   "confirmed": true,
+   "fee_usd": 56.19
   },
   {
    "date": "2026-12-09",
