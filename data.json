@@ -1590,11 +1590,11 @@
   {
    "date": "2026-12-08",
    "market": "us",
-   "pnl": 33078,
+   "pnl": 33158,
    "usd": 25.12,
    "wins": 4,
    "losses": 1,
-   "capital": 4548464,
+   "capital": 4559518,
    "capital_usd": 3454.18,
    "auto_note": true,
    "note": "반도체 약세 속 SW·보안 눌림매수, +25.29$ (7승1패)",
@@ -1602,27 +1602,27 @@
     {
      "name": "MSFT",
      "usd": 13.33,
-     "pnl": 17553
+     "pnl": 17596
     },
     {
      "name": "PANW",
      "usd": 13.13,
-     "pnl": 17290
+     "pnl": 17332
     },
     {
      "name": "CRWD",
      "usd": 6.62,
-     "pnl": 8717
+     "pnl": 8738
     },
     {
      "name": "PLTR",
      "usd": 2.36,
-     "pnl": 3108
+     "pnl": 3115
     },
     {
      "name": "CSCO",
      "usd": -10.32,
-     "pnl": -13589
+     "pnl": -13622
     }
    ],
    "strategy": {
@@ -1671,7 +1671,7 @@
     ]
    },
    "confirmed": true,
-   "fee_usd": 56.19
+   "fee_usd": 92.28
   },
   {
    "date": "2026-12-09",
