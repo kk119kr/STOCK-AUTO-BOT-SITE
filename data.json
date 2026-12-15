@@ -2137,11 +2137,11 @@
   {
    "date": "2026-12-14",
    "market": "us",
-   "pnl": -131739,
+   "pnl": -130749,
    "usd": -98.94,
    "wins": 1,
    "losses": 6,
-   "capital": 4494305,
+   "capital": 4460551,
    "capital_usd": 3375.37,
    "auto_note": true,
    "note": "강세 출발 후 약세 전환, 손절 누적으로 2승 6패 -98.27달러",
@@ -2149,37 +2149,37 @@
     {
      "name": "SHOP",
      "usd": 1.96,
-     "pnl": 2610
+     "pnl": 2590
     },
     {
      "name": "SNDK",
      "usd": -0.47,
-     "pnl": -626
+     "pnl": -621
     },
     {
      "name": "MRVL",
      "usd": -4.22,
-     "pnl": -5619
+     "pnl": -5577
     },
     {
      "name": "AVGO",
      "usd": -9.68,
-     "pnl": -12889
+     "pnl": -12792
     },
     {
      "name": "TSLA",
      "usd": -14.76,
-     "pnl": -19653
+     "pnl": -19505
     },
     {
      "name": "AMD",
      "usd": -34.6,
-     "pnl": -46070
+     "pnl": -45724
     },
     {
      "name": "CSCO",
      "usd": -37.16,
-     "pnl": -49479
+     "pnl": -49107
     }
    ],
    "strategy": {
