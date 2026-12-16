@@ -2318,11 +2318,11 @@
   {
    "date": "2026-12-15",
    "market": "us",
-   "pnl": 20087,
+   "pnl": 20303,
    "usd": 15.2,
    "wins": 1,
    "losses": 1,
-   "capital": 4279096,
+   "capital": 4325077,
    "capital_usd": 3238.06,
    "auto_note": true,
    "note": "시가 아래 약세장, NET 익절로 소폭 +15.6$ (2승1패)",
@@ -2330,12 +2330,12 @@
     {
      "name": "NET",
      "usd": 32.98,
-     "pnl": 43583
+     "pnl": 44051
     },
     {
      "name": "MU",
      "usd": -17.78,
-     "pnl": -23496
+     "pnl": -23749
     }
    ],
    "strategy": {
